@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gift Question 💌</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: #ffe6f0;
+      padding-top: 100px;
+    }
+    h1 { color: #ff4d88; }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    #yes { background-color: #4CAF50; color: white; }
+    #no { background-color: #f44336; color: white; }
+  </style>
+</head>
+
+<body>
+
+<h1>Will you give me a gift? 🎁</h1>
+
+<button id="yes" onclick="yesClick()">Yes</button>
+<button id="no" onclick="noClick()">No</button>
+
+<p id="msg"></p>
+
+<script>
+let size = 18;
+
+function yesClick() {
+  document.getElementById("msg").innerHTML = "I knew it ❤️ You’re the best!";
+}
+
+function noClick() {
+  size += 5;
+  let yesBtn = document.getElementById("yes");
+  yesBtn.style.fontSize = size + "px";
+
+  let replies = [
+    "Are you sure? 😏",
+    "Think again 🤨",
+    "Error 404: No not found ❤️",
+    "Don't break my heart 😭",
+    "Last chance 😤"
+  ];
+
+  document.getElementById("msg").innerHTML =
+    replies[Math.floor(Math.random() * replies.length)];
+}
+</script>
+
+</body>
+</html>
